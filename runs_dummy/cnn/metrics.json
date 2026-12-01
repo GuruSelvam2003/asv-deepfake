@@ -1,0 +1,24 @@
+{
+  "dev": {
+    "n": 300,
+    "n_bonafide": 30,
+    "n_spoof": 270,
+    "eer_%": 0.0,
+    "auc": 1.0,
+    "acc_%@0": 90.0,
+    "balanced_acc_%@0": 50.0,
+    "acc_%@eer_thr": 100.0,
+    "eer_threshold": -1.0368708372116089
+  },
+  "eval": {
+    "n": 300,
+    "n_bonafide": 30,
+    "n_spoof": 270,
+    "eer_%": 0.0,
+    "auc": 1.0,
+    "acc_%@0": 90.0,
+    "balanced_acc_%@0": 50.0,
+    "acc_%@eer_thr": 100.0,
+    "eer_threshold": -1.036245346069336
+  }
+}

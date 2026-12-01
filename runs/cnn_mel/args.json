@@ -1,0 +1,12 @@
+{
+  "cache_dir": "cache",
+  "feature": "mel",
+  "model": "cnn",
+  "epochs": 15,
+  "batch_size": 16,
+  "lr": 0.001,
+  "spec_augment": false,
+  "out": "runs/cnn_mel",
+  "workers": 0,
+  "seed": 42
+}

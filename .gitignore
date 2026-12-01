@@ -1,0 +1,28 @@
+# Large cached spectrogram files (re-generate with prepare_features.py)
+cache/
+cache_dummy/
+
+# Audio datasets (download from Edinburgh DataShare)
+dummy_LA/
+LA/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Pip downloads
+pip_downloads/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
