@@ -172,6 +172,34 @@ python adversarial.py --ckpt runs/cnn_mel/best.pt --cache_dir cache --n 500 --wo
 
 ---
 
+## Try it on your own audio
+
+**Command-line** (default: ResNet-18 checkpoint):
+
+```bash
+python predict.py my_voice.wav another.mp3
+# use a specific checkpoint
+python predict.py --ckpt runs/cnn_mel/best.pt clip.flac
+```
+
+**Gradio web demo:**
+
+```bash
+python app.py                              # opens http://127.0.0.1:7860
+python app.py --ckpt runs/cnn_mel/best.pt --port 7861
+```
+
+Each run folder (`runs/*/`) contains a `stats_mel.npz` file with the normalization
+statistics from the training set. If you use a checkpoint from a different run, copy
+the matching `stats_<feature>.npz` into that folder, or pass `--stats path/to/stats.npz`.
+
+> **Out-of-domain caveat:** this model was trained on ASVspoof 2019 LA — studio-quality
+> read speech with TTS and voice-conversion systems from 2019. Microphone recordings,
+> phone calls, and modern voice clones are out of domain and are frequently misclassified.
+> Use the results as a research prototype, not a production detector.
+
+---
+
 ## Dataset
 
 ASVspoof 2019 LA — hosted on [Edinburgh DataShare](https://datashare.ed.ac.uk/handle/10283/3336) (ODC-By license). Cite as:
