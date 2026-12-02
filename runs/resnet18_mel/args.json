@@ -1,0 +1,12 @@
+{
+  "cache_dir": "cache",
+  "feature": "mel",
+  "model": "resnet18",
+  "epochs": 10,
+  "batch_size": 4,
+  "lr": 0.0003,
+  "spec_augment": false,
+  "out": "runs/resnet18_mel",
+  "workers": 0,
+  "seed": 42
+}

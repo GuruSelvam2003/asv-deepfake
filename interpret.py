@@ -143,7 +143,7 @@ def main(a):
 
     # 3. saliency profile per class
     sal_idx = idx[:a.n_saliency] if a.n_saliency < len(idx) else idx
-    sal = saliency(model, ds, sal_idx, device)
+    sal = saliency(model, ds, sal_idx, device, batch=1)  # batch=1 avoids OOM on CPU
     pd.DataFrame({"freq_hz": freqs, "saliency_bonafide": sal[1], "saliency_spoof": sal[0]}) \
         .to_csv(os.path.join(out_dir, "saliency_profile.csv"), index=False)
     fig, ax = plt.subplots(figsize=(7, 3.5))

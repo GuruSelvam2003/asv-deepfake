@@ -41,7 +41,8 @@ def main(a):
     print(f"Device: {device}")
     os.makedirs(a.out, exist_ok=True)
 
-    train_ds = SpecDataset(a.cache_dir, "train", a.feature, spec_augment=a.spec_augment)
+    train_ds = SpecDataset(a.cache_dir, "train", a.feature, spec_augment=a.spec_augment,
+                           limit=a.train_limit)
     dev_ds = SpecDataset(a.cache_dir, "dev", a.feature)
 
     # Class imbalance: n_spoof >> n_bonafide in ASVspoof 2019
@@ -124,4 +125,7 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=0,
                     help="0=sequential DataLoader (recommended on Windows)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--train_limit", type=int, default=None,
+                    help="subsample train set to this many examples (stratified); "
+                         "useful for quick comparison runs on CPU")
     main(ap.parse_args())

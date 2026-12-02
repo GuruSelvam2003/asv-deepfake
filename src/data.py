@@ -67,9 +67,13 @@ def stats_path(cache_dir, feature):
 class SpecDataset(Dataset):
     """Reads pre-computed log-spectrograms from a float16 memmap."""
 
-    def __init__(self, cache_dir, split, feature="mel", spec_augment=False):
+    def __init__(self, cache_dir, split, feature="mel", spec_augment=False, limit=None):
         self.npy, meta_csv, shape_npy = cache_paths(cache_dir, split, feature)
-        self.meta = pd.read_csv(meta_csv)
+        meta = pd.read_csv(meta_csv).reset_index(drop=True)
+        meta["_orig_idx"] = np.arange(len(meta))  # preserve memmap row after any subsample
+        if limit is not None:
+            meta = stratified_limit(meta, limit)
+        self.meta = meta.reset_index(drop=True)
         self.shape = tuple(np.load(shape_npy))
         st = np.load(stats_path(cache_dir, feature))
         self.mean = st["mean"][:, None].astype(np.float32)   # per-frequency-bin
@@ -89,7 +93,8 @@ class SpecDataset(Dataset):
         return self.meta["label"].values
 
     def __getitem__(self, i):
-        x = np.asarray(self._array()[i], dtype=np.float32)
+        orig_i = int(self.meta.at[i, "_orig_idx"])
+        x = np.asarray(self._array()[orig_i], dtype=np.float32)
         x = (x - self.mean) / self.std
         if self.spec_augment:
             x = spec_augment(x)

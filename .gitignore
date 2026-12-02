@@ -2,6 +2,9 @@
 cache/
 cache_dummy/
 
+# Dummy-data smoke-test results (not real experimental results)
+runs_dummy/
+
 # Audio datasets (download from Edinburgh DataShare)
 dummy_LA/
 LA/
